@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Reading</title>
+<meta name="theme-color" content="#1f2a44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Daily Reading">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2a44;
+    --text: #2b2b2b;
+    --muted: #6b7280;
+    --line: #e7e2d9;
+    --paper: #fbf9f5;
+    --card: #ffffff;
+    --accent: #b8893b;
+    --done: #2f6b4f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 20px 20px 48px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 16px; border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 600; letter-spacing: .02em; color: var(--ink); font-size: 15px; }
+  .progress { font-size: 13px; color: var(--muted); }
+
+  .daynav { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 4px; }
+  .navbtn {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card);
+    color: var(--ink); font-size: 20px; cursor: pointer; display: grid; place-items: center;
+  }
+  .navbtn:disabled { opacity: .3; cursor: default; }
+  .datebox { text-align: center; }
+  .date { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(19px, 5.4vw, 24px); color: var(--ink); font-weight: 600; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .todaylink { background: none; border: none; color: var(--accent); font: 500 13px "Inter", sans-serif; cursor: pointer; padding: 4px; margin-top: 2px; }
+
+  .refs { text-align: center; margin: 14px 0 8px; font-size: 14px; color: var(--muted); }
+
+  .reading { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 18px; margin-top: 16px; }
+  .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .ref { font-family: "Source Serif 4", Georgia, serif; font-size: 26px; color: var(--ink); margin: 4px 0 10px; font-weight: 600; }
+
+  .passage { font-family: "Source Serif 4", Georgia, serif; font-size: 19px; line-height: 1.65; }
+  .passage h2, .passage h3, .passage h4 { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; color: var(--ink); margin: 22px 0 6px; letter-spacing: .02em; }
+  .passage p { margin: 0 0 14px; }
+  .passage .chapter-num { font-weight: 600; color: var(--ink); font-size: 1.4em; margin-right: 4px; }
+  .passage .verse-num { font-family: "Inter", sans-serif; font-size: .55em; color: var(--muted); vertical-align: super; font-weight: 500; }
+  .passage .copyright, .passage a.copyright { font-family: "Inter", sans-serif; font-size: 12px; color: var(--muted); text-decoration: none; }
+  .passage .line { display: block; padding-left: 1.5em; text-indent: -1.5em; }
+  .passage .indent { padding-left: 2.5em; }
+
+  .complete {
+    display: block; width: 100%; margin: 24px 0 0; padding: 16px; border-radius: 12px; border: 2px solid var(--ink);
+    background: var(--ink); color: #fff; font: 600 16px "Inter", sans-serif; cursor: pointer;
+  }
+  .complete.is-done { background: #eaf3ee; color: var(--done); border-color: var(--done); }
+
+  .state { text-align: center; color: var(--muted); padding: 48px 12px; font-size: 15px; line-height: 1.5; }
+  .spinner { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; margin: 0 auto 12px; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .retry { margin-top: 12px; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font: 500 14px "Inter", sans-serif; color: var(--ink); cursor: pointer; }
+
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); line-height: 1.5; text-align: center; }
+  footer a { color: var(--muted); }
+  details summary { cursor: pointer; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Daily Reading</div>
+    <div class="progress" id="progress"></div>
+  </header>
+
+  <div class="daynav">
+    <button class="navbtn" id="prev" aria-label="Previous day">&#8249;</button>
+    <div class="datebox">
+      <div class="date" id="date">&nbsp;</div>
+      <div class="sub" id="sub">&nbsp;</div>
+      <button class="todaylink" id="today" hidden>Back to today</button>
+    </div>
+    <button class="navbtn" id="next" aria-label="Next day">&#8250;</button>
+  </div>
+
+  <main id="main"><div class="state"><div class="spinner"></div>Loading today’s reading…</div></main>
+
+  <footer>
+    Scripture text: <a href="https://www.esv.org" target="_blank" rel="noopener">ESV.org</a>
+    <details>
+      <summary>Copyright</summary>
+      Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.
+    </details>
+  </footer>
+</div>
+
+<script>
+  // ── Settings ─────────────────────────────────────────────
+  const HELPER_URL = "https://script.google.com/macros/s/AKfycbxBwZJlTatYurgsfLK26u2Nzkq1MQKoiA_XTAlMWt_Zpu1SU7Wd5v0yQQvc7zx4o-HoPA/exec";
+  const STORE_KEY = "dailyReading.completed.v1";
+
+  // ── Helpers ──────────────────────────────────────────────
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  const isoLocal = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const parseIso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const shiftIso = (s, days) => { const d = parseIso(s); d.setDate(d.getDate() + days); return isoLocal(d); };
+  const pretty = s => parseIso(s).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function loadDone() { try { return new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]")); } catch (e) { return new Set(); } }
+  function saveDone(set) { try { localStorage.setItem(STORE_KEY, JSON.stringify([...set])); } catch (e) {} }
+
+  // ── State ────────────────────────────────────────────────
+  const TODAY = isoLocal(new Date());
+  let current = TODAY;
+  let bounds = { first: null, last: null, total: 0 };
+  let done = loadDone();
+  let requestId = 0;
+
+  function renderProgress() {
+    if (!bounds.total) { $("progress").textContent = ""; return; }
+    const count = [...done].filter(d => (!bounds.first || d >= bounds.first) && (!bounds.last || d <= bounds.last)).length;
+    $("progress").textContent = count + " of " + bounds.total + " read";
+  }
+
+  function renderHeader(data) {
+    $("date").textContent = pretty(current);
+    $("sub").textContent = data && data.dayNumber ? "Day " + data.dayNumber + " of " + data.totalDays : (current === TODAY ? "Today" : "");
+    $("today").hidden = current === TODAY;
+    $("prev").disabled = !!bounds.first && current <= bounds.first;
+    $("next").disabled = !!bounds.last && current >= bounds.last;
+  }
+
+  function renderReading(data) {
+    if (!data.readings || !data.readings.length) {
+      $("main").innerHTML = '<div class="state">No reading is scheduled for this day.</div>';
+      return;
+    }
+    const refs = data.readings.map(r => esc(r.reference)).join(" &middot; ");
+    const blocks = data.readings.map(r =>
+      '<section class="reading">' +
+        '<div class="label">' + esc(r.label) + '</div>' +
+        '<div class="ref">' + esc(r.reference) + '</div>' +
+        '<div class="passage">' + r.html + '</div>' +
+      '</section>').join("");
+    const isDone = done.has(current);
+    $("main").innerHTML =
+      (data.readings.length > 1 ? '<div class="refs">' + refs + '</div>' : '') +
+      blocks +
+      '<button class="complete' + (isDone ? ' is-done' : '') + '" id="complete">' +
+        (isDone ? '✓ Completed — tap to undo' : 'Mark as complete') +
+      '</button>';
+    $("complete").onclick = toggleComplete;
+  }
+
+  function toggleComplete() {
+    if (done.has(current)) done.delete(current); else done.add(current);
+    saveDone(done);
+    const btn = $("complete");
+    const isDone = done.has(current);
+    btn.classList.toggle("is-done", isDone);
+    btn.textContent = isDone ? "✓ Completed — tap to undo" : "Mark as complete";
+    renderProgress();
+  }
+
+  async function load(dateIso) {
+    current = dateIso;
+    const myId = ++requestId;
+    renderHeader(null);
+    $("main").innerHTML = '<div class="state"><div class="spinner"></div>Loading…</div>';
+    window.scrollTo(0, 0);
+    try {
+      const res = await fetch(HELPER_URL + "?date=" + encodeURIComponent(dateIso));
+      const data = await res.json();
+      if (myId !== requestId) return; // user moved on
+      if (!data.ok) throw new Error(data.error || "Something went wrong");
+      bounds = { first: data.firstDate, last: data.lastDate, total: data.totalDays };
+      renderHeader(data);
+      renderProgress();
+      renderReading(data);
+    } catch (err) {
+      if (myId !== requestId) return;
+      $("main").innerHTML = '<div class="state">Couldn’t load the reading.<br><small>' + esc(err.message) +
+        '</small><br><button class="retry" id="retry">Try again</button></div>';
+      $("retry").onclick = () => load(current);
+    }
+  }
+
+  $("prev").onclick = () => load(shiftIso(current, -1));
+  $("next").onclick = () => load(shiftIso(current, 1));
+  $("today").onclick = () => load(TODAY);
+
+  // Reload if the app is reopened on a new day
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && isoLocal(new Date()) !== TODAY) location.reload();
+  });
+
+  load(TODAY);
+</script>
+</body>
+</html>
