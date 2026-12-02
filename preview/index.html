@@ -15,7 +15,7 @@
 <link rel="manifest" href="../manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Platypi:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   /* ── Theme ─────────────────────────────────────────── */
   :root {
@@ -41,17 +41,19 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--paper); color: var(--text);
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-family: "Figtree", system-ui, -apple-system, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
   button { font: inherit; color: inherit; }
   .wrap { max-width: 680px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 8px) 20px calc(env(safe-area-inset-bottom) + 96px); }
 
   /* ── Top bar ───────────────────────────────────────── */
-  .testbar { background: #b42318; color: #fff; font: 600 12px "Inter", sans-serif; text-align: center; padding: 6px; letter-spacing: .04em; }
+  .testbar { background: #b42318; color: #fff; font: 600 12px "Figtree", sans-serif; text-align: center; padding: 6px; letter-spacing: .04em; }
   .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 0 12px; }
   .brand { background: none; border: none; padding: 0; font-weight: 600; letter-spacing: .02em; color: var(--ink); font-size: 16px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
   .brand img { width: 26px; height: 26px; border-radius: 6px; }
+  .topbtns { display: flex; gap: 8px; }
+  .iconbtn.spin svg { animation: spin .8s linear infinite; }
   .iconbtn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; display: grid; place-items: center; font-weight: 600; font-size: 15px; }
 
   /* ── Plan progress bar ─────────────────────────────── */
@@ -67,14 +69,14 @@
   .seg button:disabled { opacity: .35; cursor: default; }
 
   .dayhead { text-align: center; margin: 18px 0 2px; }
-  .date { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(21px, 6vw, 26px); color: var(--ink); font-weight: 600; }
+  .date { font-family: "Platypi", Georgia, serif; font-size: clamp(21px, 6vw, 26px); color: var(--ink); font-weight: 600; }
   .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
   .linkbtn { background: none; border: none; color: var(--accent); font-weight: 500; font-size: 14px; cursor: pointer; padding: 6px; }
 
   /* ── Reading card ──────────────────────────────────── */
   .reading { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 18px; margin-top: 16px; }
   .label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-  .ref { font-family: "Source Serif 4", Georgia, serif; font-size: 27px; color: var(--ink); margin: 4px 0 12px; font-weight: 600; padding-right: 96px; }
+  .ref { font-family: "Platypi", Georgia, serif; font-size: 27px; color: var(--ink); margin: 4px 0 12px; font-weight: 600; padding-right: 96px; }
   .donetag { position: absolute; top: 18px; right: 18px; background: var(--done-soft); color: var(--done); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; display: none; }
   .is-complete .donetag { display: inline-block; }
 
@@ -90,12 +92,12 @@
   input[type=range].scrub::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: none; }
   .speed { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; padding: 6px 8px; font-size: 12px; font-weight: 600; cursor: pointer; min-width: 46px; }
 
-  .passage { font-family: "Source Serif 4", Georgia, serif; font-size: var(--passage-size); line-height: 1.65; color: var(--text); }
-  .passage h2, .passage h3, .passage h4 { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; color: var(--ink); margin: 22px 0 6px; letter-spacing: .02em; }
+  .passage { font-family: "Platypi", Georgia, serif; font-size: var(--passage-size); line-height: 1.65; color: var(--text); }
+  .passage h2, .passage h3, .passage h4 { font-family: "Figtree", sans-serif; font-size: 13px; font-weight: 600; color: var(--ink); margin: 22px 0 6px; letter-spacing: .02em; }
   .passage p { margin: 0 0 14px; }
   .passage .chapter-num { font-weight: 600; color: var(--ink); font-size: 1.3em; margin-right: 4px; }
-  .passage .verse-num { font-family: "Inter", sans-serif; font-size: .55em; color: var(--muted); vertical-align: super; font-weight: 500; }
-  .passage a.copyright, .passage .copyright { font-family: "Inter", sans-serif; font-size: 12px; color: var(--muted); text-decoration: none; }
+  .passage .verse-num { font-family: "Figtree", sans-serif; font-size: .55em; color: var(--muted); vertical-align: super; font-weight: 500; }
+  .passage a.copyright, .passage .copyright { font-family: "Figtree", sans-serif; font-size: 12px; color: var(--muted); text-decoration: none; }
   .passage .line { display: block; padding-left: 1.5em; text-indent: -1.5em; }
   .passage .indent { padding-left: 2.5em; }
 
@@ -103,31 +105,31 @@
   .complete.is-done { background: var(--done-soft); color: var(--done); border-color: var(--done); }
 
   /* ── Plan list ─────────────────────────────────────── */
-  .listhead { font-family: "Source Serif 4", Georgia, serif; font-size: 26px; color: var(--ink); font-weight: 600; margin: 6px 0 4px; }
+  .listhead { font-family: "Platypi", Georgia, serif; font-size: 26px; color: var(--ink); font-weight: 600; margin: 6px 0 4px; }
   .month { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 22px 0 6px; }
   .row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
   .row .d { width: 44px; flex: none; text-align: center; }
   .row .d b { display: block; font-size: 18px; color: var(--ink); font-weight: 600; line-height: 1.1; }
   .row .d small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-  .row .r { flex: 1; min-width: 0; font-family: "Source Serif 4", Georgia, serif; font-size: 17px; color: var(--ink); }
+  .row .r { flex: 1; min-width: 0; font-family: "Platypi", Georgia, serif; font-size: 17px; color: var(--ink); }
   .row .chev { color: var(--muted); font-size: 18px; }
   .row.is-today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-  .row.is-today .r::after { content: "Today"; font: 600 11px "Inter", sans-serif; color: var(--accent); margin-left: 8px; letter-spacing: .06em; text-transform: uppercase; }
+  .row.is-today .r::after { content: "Today"; font: 600 11px "Figtree", sans-serif; color: var(--accent); margin-left: 8px; letter-spacing: .06em; text-transform: uppercase; }
   .row.locked { cursor: default; opacity: .55; }
   .row.locked .chev { font-size: 13px; }
 
   /* ── Home ──────────────────────────────────────────── */
   .hero { text-align: center; padding: 28px 8px 8px; }
   .hero img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
-  .hero h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 32px; color: var(--ink); margin: 18px 0 6px; }
+  .hero h1 { font-family: "Platypi", Georgia, serif; font-size: 32px; color: var(--ink); margin: 18px 0 6px; }
   .hero p { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0 auto; max-width: 420px; }
   .countdown { margin: 24px auto 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; max-width: 360px; }
-  .countdown b { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 40px; color: var(--ink); line-height: 1; }
+  .countdown b { display: block; font-family: "Platypi", Georgia, serif; font-size: 40px; color: var(--ink); line-height: 1; }
   .countdown span { font-size: 13px; color: var(--muted); }
   .cta { display: inline-block; margin-top: 22px; padding: 14px 22px; border-radius: 12px; border: none; background: var(--ink); color: var(--btn-text); font-weight: 600; font-size: 16px; cursor: pointer; }
 
   .install { margin: 28px 0 0; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; position: relative; }
-  .install h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+  .install h3 { margin: 0 0 6px; padding-right: 28px; font-size: 15px; color: var(--ink); }
   .install p { margin: 0; font-size: 14px; color: var(--text); line-height: 1.55; }
   .install .x { position: absolute; top: 8px; right: 8px; border: none; background: none; color: var(--muted); font-size: 20px; cursor: pointer; padding: 4px 8px; }
   .shareicon { display: inline-block; vertical-align: -3px; width: 16px; height: 16px; }
@@ -156,11 +158,11 @@
   .sheet h3 { margin: 0 0 16px; font-size: 16px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
   .sheet .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 14px 0 8px; font-weight: 600; }
   .sizes { display: flex; align-items: center; gap: 10px; }
-  .sizes button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-family: "Source Serif 4", Georgia, serif; cursor: pointer; }
+  .sizes button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-family: "Platypi", Georgia, serif; cursor: pointer; }
   .sizes .dots { flex: 1; display: flex; justify-content: space-between; padding: 0 6px; }
   .sizes .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--track); }
   .sizes .dots i.on { background: var(--accent); }
-  .sample { font-family: "Source Serif 4", Georgia, serif; font-size: var(--passage-size); color: var(--text); margin-top: 10px; }
+  .sample { font-family: "Platypi", Georgia, serif; font-size: var(--passage-size); color: var(--text); margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -168,7 +170,10 @@
 <div class="wrap">
   <div class="top">
     <button class="brand" id="brand" aria-label="Home"><img src="../apple-touch-icon.png" alt="">Daily Reading</button>
-    <button class="iconbtn" id="openSettings" aria-label="Display settings">Aa</button>
+    <div class="topbtns">
+      <button class="iconbtn" id="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+      <button class="iconbtn" id="openSettings" aria-label="Display settings">Aa</button>
+    </div>
   </div>
 
   <main id="view"><div class="state"><div class="spinner"></div>Loading…</div></main>
@@ -366,7 +371,7 @@ function wirePlayers() {
 
 /* ═════════════ Plan helpers ═════════════ */
 const dayIndex = date => plan ? plan.days.findIndex(d => d.date === date) : -1;
-const canOpen = date => date <= shiftIso(TODAY, 1);                  // past days + tomorrow
+const canOpen = date => true;                                        // every day in the plan can be opened
 const inPlan = date => plan && date >= plan.firstDate && date <= plan.lastDate;
 function computePhase() {
   if (!plan || !plan.totalDays) return "before";
@@ -433,7 +438,7 @@ async function renderToday() {
   const n = dayIndex(date) + 1;
   const head = planBarHTML() + (phase === "during" ? segHTML() : "") +
     '<div class="dayhead"><div class="date">' + fmt(date, { weekday: "long", month: "long", day: "numeric" }) + '</div>' +
-    '<div class="sub">' + (n ? "Day " + n + " of " + plan.totalDays : "") + '</div>' +
+    '<div class="sub">' + (date === TODAY && phase === "during" ? "Today’s reading" : (n ? "Day " + n + " of " + plan.totalDays : "")) + '</div>' +
     (!near || phase !== "during" ? '<button class="linkbtn" id="backToday">' + (phase === "during" ? "Back to today" : "Back to plan") + '</button>' : "") + '</div>';
 
   $("view").innerHTML = head + '<div id="readingArea"><div class="state"><div class="spinner"></div>Loading…</div></div>';
@@ -497,6 +502,14 @@ function renderPlan() {
   const t = document.querySelector(".row.is-today"); if (t) t.scrollIntoView({ block: "center" });
 }
 
+/* ═════════════ Refresh (reloads the app and pulls the latest readings) ═════════════ */
+$("refresh").onclick = () => {
+  $("refresh").classList.add("spin");
+  stopAudio();
+  try { sessionStorage.setItem("dr.restore", JSON.stringify({ tab, viewDate })); } catch (e) {}
+  location.reload();
+};
+
 /* ═════════════ Navigation ═════════════ */
 $("brand").onclick = () => { stopAudio(); tab = "home"; render(); window.scrollTo(0, 0); };
 $("tabToday").onclick = () => { stopAudio(); tab = "today"; viewDate = TODAY; render(); window.scrollTo(0, 0); };
@@ -513,6 +526,11 @@ async function start() {
     phase = computePhase();
     if (phase === "before") tab = "home";
     if (phase === "after") viewDate = shiftIso(plan.lastDate, 1);
+    try {
+      const r = JSON.parse(sessionStorage.getItem("dr.restore") || "null");
+      sessionStorage.removeItem("dr.restore");
+      if (r) { tab = r.tab; viewDate = r.viewDate; }
+    } catch (e) {}
     render();
   } catch (err) {
     $("view").innerHTML = '<div class="state">Couldn’t load the reading plan.<br><small>' + esc(err.message) + '</small><br><button class="retry" id="retry">Try again</button></div>';
